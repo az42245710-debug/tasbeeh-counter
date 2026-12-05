@@ -1,0 +1,12 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Tasbeeh counter pro",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Tasbeeh pro",
+  "start_url": "/",
+  "theme_color": "#071b17",
+  "description": "A beautiful Islamic digital Tasbeeh counter with daily zikr goals and easy counting."
+}
