@@ -1,0 +1,20 @@
+
+{
+  "name": "My Tasbeeh Ultimate",
+  "short_name": "My Tasbeeh",
+  "description": "Digital Islamic Tasbeeh Counter",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071b17",
+  "theme_color": "#071b17",
+  "lang": "ur",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
