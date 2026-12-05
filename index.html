@@ -1,77 +1,186 @@
-
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Tasbeeh</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071d19">
+<title>My Tasbeeh Pro</title>
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;
-font-family:Arial,sans-serif;
-background:linear-gradient(145deg,#071f1b,#124b3b);
-color:white;
-text-align:center;
-min-height:100vh;
-padding:25px 15px;
+margin:0;background:linear-gradient(160deg,#061a16,#103c30,#071d19);
+color:#fff;font-family:Arial,sans-serif;min-height:100vh;
+text-align:center;padding:20px 14px;
 }
-h1{color:#e8d59a;font-size:30px}
+header{padding:15px}
+header h1{color:#e9d39a;font-size:30px;margin:8px}
+header p{color:#b9cbbf}
 .card{
-max-width:400px;
-margin:25px auto;
-padding:25px;
-border-radius:25px;
-background:#ffffff12;
-border:1px solid #ffffff30;
+max-width:440px;margin:16px auto;padding:22px;
+background:#ffffff0c;border:1px solid #c7b47755;
+border-radius:25px;box-shadow:0 12px 35px #0004;
 }
-#count{
-font-size:75px;
-font-weight:bold;
-color:#f4dc9b;
-margin:25px;
+.label{color:#c8b77e;font-size:14px}
+select{
+width:100%;padding:15px;border-radius:14px;
+background:#173e32;color:white;border:1px solid #b9a46c;
+font-size:17px;margin:12px 0;
 }
-button{
-border:0;
-border-radius:50px;
-padding:17px 30px;
-font-size:20px;
-font-weight:bold;
-margin:8px;
-cursor:pointer;
+.arabic{font-size:27px;color:#f2dfa9;margin:18px 0}
+#count{font-size:78px;font-weight:bold;color:#f1d99a;margin:15px}
+.target{color:#b8c9bd;font-size:14px}
+.progress{height:9px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:18px 0}
+#bar{height:100%;width:0;background:#e5ca83;transition:.2s}
+#plus{
+width:175px;height:175px;border-radius:50%;
+background:linear-gradient(145deg,#f4e2ac,#c2a75d);
+color:#17392d;font-size:27px;font-weight:bold;
+border:7px solid #ffffff25;
+box-shadow:0 0 0 8px #c9b16b20,0 10px 25px #0006;
 }
-#plus{background:#e8d59a;color:#12352b;width:190px;height:190px;font-size:30px}
-.reset{background:#bd554d;color:white}
-small{color:#ddd}
+#plus:active{transform:scale(.95)}
+button{cursor:pointer}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:20px}
+.actions button{
+padding:12px 18px;border-radius:13px;border:1px solid #bca66b;
+background:#173e32;color:white;font-size:15px
+}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#ffffff10;padding:17px;border-radius:16px}
+.stat strong{display:block;color:#f0d89c;font-size:26px;margin:7px}
+.footer{color:#aebfb4;font-size:12px;padding:20px}
 </style>
 </head>
 <body>
-<h1>🌙 میری تسبیح</h1>
+
+<header>
+<div style="font-size:38px">🌙</div>
+<h1>My Tasbeeh Pro</h1>
+<p>اللہ کے ذکر سے دلوں کو سکون ملتا ہے</p>
+</header>
+
 <div class="card">
-<h2>اللہ کا ذکر</h2>
+<div class="label">اپنا ذکر منتخب کریں</div>
+<select id="zikr" onchange="changeZikr()">
+<option value="سُبْحَانَ اللّٰهِ">سُبْحَانَ اللّٰهِ</option>
+<option value="اَلْحَمْدُ لِلّٰهِ">اَلْحَمْدُ لِلّٰهِ</option>
+<option value="اللّٰهُ أَكْبَرُ">اللّٰهُ أَكْبَرُ</option>
+<option value="أَسْتَغْفِرُ اللّٰهَ">أَسْتَغْفِرُ اللّٰهَ</option>
+<option value="لَا إِلٰهَ إِلَّا اللّٰهُ">لَا إِلٰهَ إِلَّا اللّٰهُ</option>
+<option value="دُرُودِ اِبْرَاهِيم">دُرُودِ اِبْرَاهِيم</option>
+</select>
+
+<div class="arabic" id="displayZikr">سُبْحَانَ اللّٰهِ</div>
 <div id="count">0</div>
+<div class="target">ہدف: <span id="targetText">100</span></div>
+<div class="progress"><div id="bar"></div></div>
+
 <button id="plus" onclick="add()">ذکر کریں</button>
-<br>
-<button class="reset" onclick="resetCount()">Reset</button>
-<p>آج کی تسبیح</p>
-<small>آپ کا شمار خود بخود محفوظ ہوگا</small>
+
+<div class="actions">
+<button onclick="setTarget(33)">33</button>
+<button onclick="setTarget(100)">100</button>
+<button onclick="setTarget(500)">500</button>
+<button onclick="setTarget(1000)">1000</button>
 </div>
+
+<div class="actions">
+<button onclick="undo()">↩ واپس</button>
+<button onclick="resetCount()">🔄 ری سیٹ</button>
+</div>
+</div>
+
+<div class="card">
+<h3 style="color:#e9d39a">📊 آپ کی کارکردگی</h3>
+<div class="stats">
+<div class="stat">آج کا ذکر<strong id="today">0</strong></div>
+<div class="stat">کل ذکر<strong id="total">0</strong></div>
+</div>
+<div class="actions">
+<button onclick="toggleSound()">🔊 آواز آن / آف</button>
+<button onclick="toggleVibration()">📳 وائبریشن آن / آف</button>
+</div>
+</div>
+
+<div class="footer">My Tasbeeh Pro • اللہ کا ذکر، دل کا سکون ❤️</div>
+
 <script>
-let count=Number(localStorage.getItem("tasbeeh")||0);
+let count=Number(localStorage.getItem("count")||0);
+let total=Number(localStorage.getItem("total")||0);
+let target=Number(localStorage.getItem("target")||100);
+let today=Number(localStorage.getItem("today")||0);
+let date=new Date().toLocaleDateString();
+let savedDate=localStorage.getItem("date");
+let sound=true,vibration=true;
+
+if(savedDate!==date){
+today=0;
+localStorage.setItem("today",0);
+localStorage.setItem("date",date);
+}
+
+function save(){
+localStorage.setItem("count",count);
+localStorage.setItem("total",total);
+localStorage.setItem("target",target);
+localStorage.setItem("today",today);
+}
+
 function show(){
 document.getElementById("count").innerText=count;
+document.getElementById("targetText").innerText=target;
+document.getElementById("today").innerText=today;
+document.getElementById("total").innerText=total;
+document.getElementById("bar").style.width=
+Math.min(count/target*100,100)+"%";
 }
+
 function add(){
-count++;
-localStorage.setItem("tasbeeh",count);
-show();
+count++;total++;today++;
+save();show();
+if(sound){
+try{
+let audio=new AudioContext();
+let oscillator=audio.createOscillator();
+let gain=audio.createGain();
+oscillator.connect(gain);
+gain.connect(audio.destination);
+oscillator.frequency.value=650;
+gain.gain.value=.04;
+oscillator.start();
+oscillator.stop(audio.currentTime+.07);
+}catch(e){}
 }
+if(vibration && navigator.vibrate)navigator.vibrate(35);
+if(count===target)alert("ماشاءاللہ! آپ نے اپنا ہدف مکمل کر لیا۔");
+}
+
+function undo(){
+if(count>0){count--;total=Math.max(0,total-1);today=Math.max(0,today-1);save();show();}
+}
+
 function resetCount(){
-if(confirm("کیا شمار صفر کرنا چاہتے ہیں؟")){
-count=0;
-localStorage.setItem("tasbeeh",0);
-show();
+if(confirm("کیا موجودہ تسبیح صفر کرنی ہے؟")){
+count=0;save();show();
 }
+}
+
+function setTarget(n){
+target=n;save();show();
+}
+
+function changeZikr(){
+document.getElementById("displayZikr").innerText=
+document.getElementById("zikr").value;
+}
+
+function toggleSound(){
+sound=!sound;
+alert(sound?"آواز آن ہوگئی":"آواز بند ہوگئی");
+}
+function toggleVibration(){
+vibration=!vibration;
+alert(vibration?"وائبریشن آن ہوگئی":"وائبریشن بند ہوگئی");
 }
 show();
 </script>
