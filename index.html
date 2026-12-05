@@ -4,70 +4,79 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071b17">
-<title>My Tasbeeh Pro</title>
+<title>My Tasbeeh Ultimate</title>
 <style>
 *{box-sizing:border-box}
+:root{--bg:#071b17;--card:#ffffff0d;--gold:#e8cf91;--green:#174333}
 body{
-margin:0;background:radial-gradient(circle at top,#245342,#071b17 65%);
+margin:0;background:radial-gradient(circle at top,#285b43,var(--bg) 65%);
 color:white;font-family:Arial,sans-serif;text-align:center;
-min-height:100vh;padding:20px 14px;
+padding:15px;min-height:100vh;transition:.3s
 }
-header{padding:18px 5px}
-.logo{font-size:42px}
-h1{color:#e8d29a;font-size:30px;margin:10px}
-header p{color:#b9cbbf}
+body.light{--bg:#eee8d8;--card:#fff;--gold:#92702e;--green:#e2eadf;color:#18372a;background:#eee8d8}
+header{padding:20px 5px}
+.logo{font-size:43px}
+h1{color:var(--gold);margin:10px;font-size:30px}
+.sub{opacity:.7}
 .card{
-max-width:440px;margin:18px auto;padding:23px;
-background:#ffffff0d;border:1px solid #c6aa6755;
-border-radius:26px;box-shadow:0 15px 40px #0005;
+max-width:460px;margin:17px auto;padding:22px;
+background:var(--card);border:1px solid #c5a45b55;
+border-radius:24px;box-shadow:0 12px 35px #0003
 }
-h2{color:#e8d29a;font-size:20px}
+h2{color:var(--gold);font-size:20px}
 select{
-width:100%;padding:15px;border-radius:14px;
-background:#173e32;color:white;border:1px solid #b9a46c;
-font-size:17px;margin:12px 0;
+width:100%;padding:15px;border-radius:13px;
+background:var(--green);color:inherit;border:1px solid var(--gold);
+font-size:16px;margin:12px 0
 }
-.arabic{font-size:29px;color:#f3dfaa;margin:22px 0}
+.arabic{font-size:29px;color:var(--gold);margin:20px 0}
 .counter{
-width:220px;height:220px;border-radius:50%;
-margin:20px auto;display:flex;flex-direction:column;
-align-items:center;justify-content:center;
-background:radial-gradient(circle,#245440,#09251d);
-border:7px solid #d5b96f;
-box-shadow:0 0 0 8px #c8a85b20,0 0 35px #c8a85b35;
+width:210px;height:210px;border-radius:50%;margin:20px auto;
+display:flex;flex-direction:column;justify-content:center;align-items:center;
+background:radial-gradient(circle,#285940,#09241c);
+border:7px solid var(--gold);
+box-shadow:0 0 0 8px #c9a85b25,0 0 35px #c9a85b30;
+transition:.2s
 }
-#count{font-size:70px;color:#f4dca0;font-weight:bold}
-.counter small{color:#c5d5c8}
+.counter.pop{transform:scale(1.04)}
+#count{font-size:72px;color:#f3d99b;font-weight:bold}
+.counter small{color:#ddd}
 #plus{
-width:100%;padding:19px;border-radius:17px;
-background:linear-gradient(120deg,#f2dda0,#c6a45c);
-color:#153a2b;border:0;font-size:23px;font-weight:bold;
+width:100%;padding:19px;border-radius:16px;
+background:linear-gradient(120deg,#f3dfa3,#c3a05b);
+color:#17392b;border:0;font-size:22px;font-weight:bold
 }
-#plus:active{transform:scale(.97)}
-.progress{height:10px;background:#ffffff20;border-radius:20px;margin:20px 0;overflow:hidden}
-#bar{height:100%;width:0;background:#e8d29a;transition:.3s}
-.targets,.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:17px}
-.targets button,.actions button{
-background:#194637;border:1px solid #b99f62;color:white;
-padding:12px 17px;border-radius:13px;font-size:15px;
+.progress{height:10px;background:#8884;border-radius:20px;margin:18px 0;overflow:hidden}
+#bar{height:100%;width:0;background:var(--gold);transition:.3s}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:17px}
+button{
+cursor:pointer;padding:12px 16px;border-radius:12px;
+border:1px solid var(--gold);background:var(--green);
+color:inherit;font-size:14px
 }
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:#ffffff10;padding:18px;border-radius:17px}
-.stat strong{display:block;color:#f0d89c;font-size:27px;margin-top:8px}
-#message{color:#f1d99a;min-height:22px;margin-top:15px}
-.footer{color:#aebfb4;font-size:12px;padding:22px}
+.stat{background:#8882;padding:16px;border-radius:15px}
+.stat strong{display:block;color:var(--gold);font-size:26px;margin-top:8px}
+.dayrow{display:flex;justify-content:space-between;padding:11px 5px;border-bottom:1px solid #8884}
+#message{color:var(--gold);min-height:25px;margin-top:14px}
+.achievement{background:#8882;border-radius:13px;padding:13px;margin:9px 0;text-align:right}
+.footer{padding:25px;font-size:12px;opacity:.7}
 </style>
 </head>
 <body>
 
 <header>
 <div class="logo">🌙</div>
-<h1>My Tasbeeh Pro</h1>
-<p>ذکرِ الٰہی، سکونِ قلب</p>
+<h1>My Tasbeeh Ultimate</h1>
+<p class="sub">ذکرِ الٰہی، سکونِ قلب</p>
+<div class="actions">
+<button onclick="toggleTheme()">🎨 Theme بدلیں</button>
+</div>
 </header>
 
 <div class="card">
 <h2>📿 ڈیجیٹل تسبیح</h2>
+
 <select id="zikr" onchange="changeZikr()">
 <option value="سُبْحَانَ اللّٰهِ">سُبْحَانَ اللّٰهِ</option>
 <option value="اَلْحَمْدُ لِلّٰهِ">اَلْحَمْدُ لِلّٰهِ</option>
@@ -79,17 +88,17 @@ padding:12px 17px;border-radius:13px;font-size:15px;
 
 <div class="arabic" id="displayZikr">سُبْحَانَ اللّٰهِ</div>
 
-<div class="counter">
+<div class="counter" id="circle">
 <div id="count">0</div>
 <small>آپ کا ذکر</small>
 </div>
 
-<div>ہدف: <span id="targetText">100</span></div>
+<div>🎯 ہدف: <span id="targetText">100</span></div>
 <div class="progress"><div id="bar"></div></div>
 
 <button id="plus" onclick="add()">ذکر کریں +</button>
 
-<div class="targets">
+<div class="actions">
 <button onclick="setTarget(33)">33</button>
 <button onclick="setTarget(100)">100</button>
 <button onclick="setTarget(500)">500</button>
@@ -108,50 +117,86 @@ padding:12px 17px;border-radius:13px;font-size:15px;
 <div class="stats">
 <div class="stat">آج کا ذکر<strong id="today">0</strong></div>
 <div class="stat">کل ذکر<strong id="total">0</strong></div>
-</div>
-<div class="actions">
-<button onclick="toggleSound()">🔊 آواز آن / آف</button>
-<button onclick="toggleVibration()">📳 وائبریشن آن / آف</button>
+<div class="stat">موجودہ ہدف<strong id="goal">100</strong></div>
+<div class="stat">ہدف کی تکمیل<strong id="percent">0%</strong></div>
 </div>
 </div>
 
-<div class="footer">My Tasbeeh Pro • اللہ کا ذکر، دل کا سکون ❤️</div>
+<div class="card">
+<h2>🏆 کامیابیاں</h2>
+<div class="achievement">🥉 33 ذکر — <span id="a33">باقی</span></div>
+<div class="achievement">🥈 100 ذکر — <span id="a100">باقی</span></div>
+<div class="achievement">🥇 500 ذکر — <span id="a500">باقی</span></div>
+<div class="achievement">💎 1000 ذکر — <span id="a1000">باقی</span></div>
+</div>
+
+<div class="card">
+<h2>📅 گزشتہ سات دن</h2>
+<div id="history"></div>
+</div>
+
+<div class="card">
+<h2>⚙️ سیٹنگز</h2>
+<div class="actions">
+<button onclick="toggleSound()">🔊 آواز آن/آف</button>
+<button onclick="toggleVibration()">📳 وائبریشن آن/آف</button>
+</div>
+<p class="sub">آپ کا ڈیٹا اسی براؤزر میں محفوظ رہتا ہے۔</p>
+</div>
+
+<div class="footer">My Tasbeeh Ultimate • اللہ کا ذکر، دل کا سکون ❤️</div>
 
 <script>
-let count=Number(localStorage.getItem("count")||0);
-let total=Number(localStorage.getItem("total")||0);
-let target=Number(localStorage.getItem("target")||100);
-let today=Number(localStorage.getItem("today")||0);
-let date=new Date().toLocaleDateString();
-let savedDate=localStorage.getItem("date");
+const get=(k,d)=>localStorage.getItem(k)??d;
+let count=Number(get("count","0"));
+let total=Number(get("total","0"));
+let target=Number(get("target","100"));
 let sound=true,vibration=true;
 
-if(savedDate!==date){
-today=0;
-localStorage.setItem("today",0);
-localStorage.setItem("date",date);
+function todayKey(d=new Date()){
+return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
 }
 
+let history=JSON.parse(get("history","{}"));
 function save(){
 localStorage.setItem("count",count);
 localStorage.setItem("total",total);
 localStorage.setItem("target",target);
-localStorage.setItem("today",today);
+localStorage.setItem("history",JSON.stringify(history));
 }
 
 function show(){
+let today=history[todayKey()]||0;
 document.getElementById("count").innerText=count;
-document.getElementById("targetText").innerText=target;
 document.getElementById("today").innerText=today;
 document.getElementById("total").innerText=total;
-document.getElementById("bar").style.width=Math.min(count/target*100,100)+"%";
+document.getElementById("targetText").innerText=target;
+document.getElementById("goal").innerText=target;
+let pct=Math.min(100,Math.round(count/target*100));
+document.getElementById("percent").innerText=pct+"%";
+document.getElementById("bar").style.width=pct+"%";
+
+[33,100,500,1000].forEach(n=>{
+document.getElementById("a"+n).innerText=
+total>=n?"مکمل ✓":"باقی";
+});
+renderHistory();
 }
 
 function add(){
-count++;total++;today++;
-save();show();
+count++;
+total++;
+let key=todayKey();
+history[key]=(history[key]||0)+1;
+save();
+show();
+let circle=document.getElementById("circle");
+circle.classList.add("pop");
+setTimeout(()=>circle.classList.remove("pop"),130);
+
 document.getElementById("message").innerText=
-count===target?"ماشاءاللہ! ہدف مکمل ہوگیا 🌟":"ماشاءاللہ، اللہ قبول فرمائے";
+count===target?"ماشاءاللہ! ہدف مکمل ہوگیا 🏆":"ماشاءاللہ، اللہ قبول فرمائے ❤️";
+
 if(sound){
 try{
 let a=new AudioContext();
@@ -167,15 +212,17 @@ if(vibration&&navigator.vibrate)navigator.vibrate(35);
 
 function undo(){
 if(count>0){
-count--;total=Math.max(0,total-1);
-today=Math.max(0,today-1);
+count--;
+total=Math.max(0,total-1);
+let key=todayKey();
+history[key]=Math.max(0,(history[key]||0)-1);
 save();show();
 document.getElementById("message").innerText="";
 }
 }
 
 function resetCount(){
-if(confirm("کیا موجودہ تسبیح صفر کرنی ہے؟")){
+if(confirm("موجودہ تسبیح صفر کرنی ہے؟")){
 count=0;save();show();
 document.getElementById("message").innerText="";
 }
@@ -194,12 +241,32 @@ function toggleSound(){
 sound=!sound;
 alert(sound?"آواز آن ہوگئی":"آواز بند ہوگئی");
 }
-
 function toggleVibration(){
 vibration=!vibration;
 alert(vibration?"وائبریشن آن ہوگئی":"وائبریشن بند ہوگئی");
 }
 
+function toggleTheme(){
+document.body.classList.toggle("light");
+localStorage.setItem("theme",
+document.body.classList.contains("light")?"light":"dark");
+}
+if(get("theme","dark")==="light"){
+document.body.classList.add("light");
+}
+
+function renderHistory(){
+let html="";
+for(let i=0;i<7;i++){
+let d=new Date();
+d.setDate(d.getDate()-i);
+let key=todayKey(d);
+let label=i===0?"آج":i===1?"کل":d.toLocaleDateString("ur-PK");
+html+='<div class="dayrow"><span>'+label+
+'</span><strong>'+(history[key]||0)+'</strong></div>';
+}
+document.getElementById("history").innerHTML=html;
+}
 show();
 </script>
 </body>
